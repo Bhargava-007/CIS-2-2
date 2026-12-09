@@ -3,7 +3,7 @@ import { type DragEvent, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { FormField } from "@/components/ui/FormField";
 import { Input } from "@/components/ui/Input";
@@ -138,11 +138,11 @@ export function CreateListingPage() {
           You need an account before creating an auction listing.
         </p>
         <div className="mt-4 flex gap-3">
-          <Link to="/login" state={{ from: "/sell" }}>
-            <Button>Sign in</Button>
+          <Link to="/login" state={{ from: "/sell" }} className={buttonClasses("primary", "md")}>
+            Sign in
           </Link>
-          <Link to="/register">
-            <Button variant="secondary">Register</Button>
+          <Link to="/register" className={buttonClasses("secondary", "md")}>
+            Register
           </Link>
         </div>
       </div>

@@ -36,7 +36,7 @@ export function AuctionCard({ auction, nowMs }: AuctionCardProps) {
       <div className="flex flex-1 flex-col justify-between gap-4 p-4">
         <div>
           <p className="text-xs text-fg-tertiary">{auction.category}</p>
-          <h2 className="mt-1 line-clamp-2 font-sans text-base font-medium leading-snug text-fg group-hover:text-accent">
+          <h2 className="mt-1 line-clamp-2 break-words font-sans text-base font-medium leading-snug text-fg group-hover:text-accent">
             {auction.title}
           </h2>
         </div>

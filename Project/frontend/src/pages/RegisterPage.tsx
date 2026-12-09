@@ -49,9 +49,6 @@ export function RegisterPage() {
   return (
     <div className="max-w-md">
       <h1 className="font-serif text-3xl font-medium text-fg">Create account</h1>
-      <p className="mt-1.5 text-sm text-fg-secondary">
-        Register to bid on lots and list items in the catalogue.
-      </p>
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-6 flex flex-col gap-4" noValidate>
         {serverError ? (
