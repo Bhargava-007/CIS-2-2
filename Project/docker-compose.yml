@@ -1,0 +1,89 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: gavel-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-gavel}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gavel_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-gavel}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - gavel_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gavel} -d ${POSTGRES_DB:-gavel}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gavel-backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-gavel}:${POSTGRES_PASSWORD:-gavel_dev_password}@db:5432/${POSTGRES_DB:-gavel}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost,http://localhost:5173}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production-use-a-long-random-string}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES:-1440}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_DIR: /app/uploads
+      ANTI_SNIPE_WINDOW_SECONDS: ${ANTI_SNIPE_WINDOW_SECONDS:-120}
+      ANTI_SNIPE_EXTENSION_SECONDS: ${ANTI_SNIPE_EXTENSION_SECONDS:-120}
+      SWEEPER_INTERVAL_SECONDS: ${SWEEPER_INTERVAL_SECONDS:-15}
+    ports:
+      - "8000:8000"
+    volumes:
+      - gavel_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  seed:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    profiles: ["seed"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-gavel}:${POSTGRES_PASSWORD:-gavel_dev_password}@db:5432/${POSTGRES_DB:-gavel}
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_DIR: /app/uploads
+    volumes:
+      - gavel_uploads:/app/uploads
+    command: ["python", "-m", "seed.seed"]
+    restart: "no"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: gavel-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "80:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  gavel_pgdata:
+  gavel_uploads:
