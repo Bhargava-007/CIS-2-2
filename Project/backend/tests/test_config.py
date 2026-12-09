@@ -1,5 +1,4 @@
 import pytest
-
 from app.core.config import DEFAULT_JWT_SECRET, Settings
 
 

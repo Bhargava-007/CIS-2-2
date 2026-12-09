@@ -43,9 +43,7 @@ class Settings(BaseSettings):
                     f"when APP_ENV={self.app_env}"
                 )
             if not self.cookie_secure:
-                raise ValueError(
-                    f"COOKIE_SECURE must be true when APP_ENV={self.app_env}"
-                )
+                raise ValueError(f"COOKIE_SECURE must be true when APP_ENV={self.app_env}")
         return self
 
     @property
