@@ -7,30 +7,28 @@ down:
 	docker compose down
 
 dev-backend:
-	cd backend && uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+	uv run --directory backend uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 dev-frontend:
-	cd frontend && pnpm dev
+	pnpm --dir frontend dev
 
 migrate:
-	cd backend && uv run alembic upgrade head
+	uv run --directory backend alembic upgrade head
 
 seed:
-	cd backend && uv run python -m seed.seed
+	uv run --directory backend python -m seed.seed
 
 lint:
-	cd backend && uv run ruff check . && uv run ruff format --check .
-	cd frontend && pnpm lint
+	python scripts/run_checks.py lint
 
 typecheck:
-	cd backend && uv run mypy app
-	cd frontend && pnpm typecheck
+	python scripts/run_checks.py typecheck
 
 test:
-	cd backend && uv run pytest
-	cd frontend && pnpm test
+	python scripts/run_checks.py test
 
-check: lint typecheck test
+check:
+	python scripts/run_checks.py check
 
 e2e:
-	cd frontend && pnpm e2e
+	pnpm --dir frontend e2e
