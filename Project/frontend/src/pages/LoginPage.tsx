@@ -52,9 +52,6 @@ export function LoginPage() {
   return (
     <div className="max-w-md">
       <h1 className="font-serif text-3xl font-medium text-fg">Sign in</h1>
-      <p className="mt-1.5 text-sm text-fg-secondary">
-        Sign in to place bids or list items for auction.
-      </p>
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-6 flex flex-col gap-4" noValidate>
         {serverError ? (

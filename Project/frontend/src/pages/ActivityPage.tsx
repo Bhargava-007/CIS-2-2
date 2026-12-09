@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Badge, type BadgeVariant } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import {
   Table,
@@ -55,8 +55,8 @@ export function ActivityPage() {
           Track your active bids, won lots, and listings in one place.
         </p>
         <div className="mt-4">
-          <Link to="/login" state={{ from: "/activity" }}>
-            <Button>Sign in</Button>
+          <Link to="/login" state={{ from: "/activity" }} className={buttonClasses("primary", "md")}>
+            Sign in
           </Link>
         </div>
       </div>
@@ -91,10 +91,8 @@ export function ActivityPage() {
             ) : !bidsQuery.data || bidsQuery.data.length === 0 ? (
               <div className="rounded-[8px] border border-border bg-surface p-6">
                 <p className="text-sm text-fg-secondary">You have not placed any bids yet.</p>
-                <Link to="/" className="mt-3 inline-block">
-                  <Button variant="secondary" size="sm">
-                    Browse catalogue
-                  </Button>
+                <Link to="/" className={buttonClasses("secondary", "sm", "mt-3")}>
+                  Browse catalogue
                 </Link>
               </div>
             ) : (
@@ -160,10 +158,8 @@ export function ActivityPage() {
             ) : !listingsQuery.data || listingsQuery.data.items.length === 0 ? (
               <div className="rounded-[8px] border border-border bg-surface p-6">
                 <p className="text-sm text-fg-secondary">You have not listed any items yet.</p>
-                <Link to="/sell" className="mt-3 inline-block">
-                  <Button variant="secondary" size="sm">
-                    List an item
-                  </Button>
+                <Link to="/sell" className={buttonClasses("secondary", "sm", "mt-3")}>
+                  List an item
                 </Link>
               </div>
             ) : (

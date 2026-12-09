@@ -253,7 +253,7 @@ export function AuctionDetailPage() {
 
         <section className="flex flex-col gap-3">
           <p className="text-sm text-fg-secondary">{detail.category}</p>
-          <h1 className="font-serif text-3xl font-medium leading-tight text-fg">
+          <h1 className="break-words font-serif text-3xl font-medium leading-tight text-fg">
             {detail.title}
           </h1>
           <p className="whitespace-pre-line text-base leading-relaxed text-fg-secondary">
