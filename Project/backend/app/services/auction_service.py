@@ -249,6 +249,9 @@ def get_auction_detail(
     viewer: User | None,
     storage: ObjectStorage,
 ) -> AuctionDetailResponse:
+    from app.services.bid_service import close_auction_if_due
+
+    close_auction_if_due(db, auction_id)
     db_now = get_db_now(db)
     auction = db.scalar(
         select(Auction)
