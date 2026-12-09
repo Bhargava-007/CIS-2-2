@@ -1,5 +1,6 @@
 import uuid
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -12,6 +13,18 @@ from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging, request_id_ctx
 from app.storage import get_storage
 from app.storage.base import LocalDiskStorage
+from app.workers.sweeper import AuctionSweeper
+
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    settings = get_settings()
+    sweeper = AuctionSweeper(interval_seconds=settings.sweeper_interval_seconds)
+    sweeper.start()
+    try:
+        yield
+    finally:
+        sweeper.stop()
 
 
 def create_app() -> FastAPI:
@@ -24,6 +37,7 @@ def create_app() -> FastAPI:
         docs_url="/docs",
         redoc_url="/redoc",
         openapi_url="/openapi.json",
+        lifespan=_lifespan,
     )
 
     app.add_middleware(
