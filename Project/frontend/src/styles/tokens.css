@@ -1,0 +1,21 @@
+:root {
+  --bg: #f6f4ef;
+  --surface: #fbfaf7;
+  --surface-sunken: #efece4;
+  --border: #e2ded3;
+  --border-strong: #cfcabb;
+
+  --fg: #1a1c19;
+  --fg-secondary: #5b5f58;
+  --fg-tertiary: #61655c;
+
+  --accent: #1f5a44;
+  --accent-hover: #184a38;
+  --accent-subtle: #e4eee8;
+  --on-accent: #ffffff;
+
+  --warning: #9a5b0b;
+  --warning-subtle: #f8ebd3;
+  --danger: #a33b2d;
+  --danger-subtle: #f6e1dd;
+}
