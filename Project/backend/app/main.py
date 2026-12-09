@@ -3,12 +3,15 @@ from collections.abc import Awaitable, Callable
 
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.api.v1.health import router as health_router
 from app.api.v1.router import api_router
 from app.core.config import get_settings
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging, request_id_ctx
+from app.storage import get_storage
+from app.storage.base import LocalDiskStorage
 
 
 def create_app() -> FastAPI:
@@ -49,6 +52,10 @@ def create_app() -> FastAPI:
 
     app.include_router(health_router)
     app.include_router(api_router, prefix="/api/v1")
+
+    storage = get_storage()
+    if isinstance(storage, LocalDiskStorage):
+        app.mount("/uploads", StaticFiles(directory=str(storage.base_dir)), name="uploads")
 
     return app
 
