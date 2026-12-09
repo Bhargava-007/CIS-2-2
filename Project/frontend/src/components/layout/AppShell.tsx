@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from "react";
 import { Link, Outlet, useNavigate, useSearchParams } from "react-router-dom";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Popover } from "@/components/ui/Popover";
 import { useCurrentUser, useLogout } from "@/lib/auth";
@@ -100,15 +100,11 @@ export function AppShell() {
               </Popover>
             ) : (
               <>
-                <Link to="/login">
-                  <Button variant="ghost" size="sm">
-                    Sign in
-                  </Button>
+                <Link to="/login" className={buttonClasses("ghost", "sm")}>
+                  Sign in
                 </Link>
-                <Link to="/register">
-                  <Button variant="primary" size="sm">
-                    Register
-                  </Button>
+                <Link to="/register" className={buttonClasses("primary", "sm")}>
+                  Register
                 </Link>
               </>
             )}
