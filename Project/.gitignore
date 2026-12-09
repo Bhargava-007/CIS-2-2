@@ -31,3 +31,8 @@ backend/uploads/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local AI tooling (not published)
+.agents/
+AGENTS.md
+docs/PROGRESS.md

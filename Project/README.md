@@ -99,7 +99,7 @@ make dev-frontend
 │       ├── lib/           # Typed API client, auth hooks, INR & countdown formatters
 │       ├── pages/         # Browse, AuctionDetail, CreateListing, Activity, Login, Register
 │       └── styles/        # Design tokens and Tailwind v4 configuration
-├── docs/                  # Architecture, ADRs, API reference, screenshots, PROGRESS.md
+├── docs/                  # Architecture, ADRs, API reference, screenshots
 ├── infra/                 # AWS deployment infrastructure (Phase 2)
 ├── docker-compose.yml
 └── Makefile
