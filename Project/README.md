@@ -34,8 +34,6 @@ flowchart LR
   API -->|"Images"| Storage
 ```
 
-See [docs/architecture.md](docs/architecture.md) and [docs/decisions/](docs/decisions/README.md) for Architecture Decision Records.
-
 ## How Concurrent Bids Are Kept Correct
 
 1. **Single Transaction + Row Lock**: `POST /api/v1/auctions/{id}/bids` opens one database transaction and locks the target row with `SELECT ... FOR UPDATE`, serializing simultaneous bids for the same item without blocking other lots.

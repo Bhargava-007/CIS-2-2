@@ -35,7 +35,6 @@ All notable changes to Gavel are documented in this file.
 ## [0.5.0] - 2026-12-09
 ### Added
 - Idempotent seed script (`backend/seed/seed.py`) generating 8 users, 24 INR catalogue lots, bid histories, and Pillow placeholder images.
-- API reference in `docs/api.md`.
 
 ## [0.4.0] - 2026-12-09
 ### Added
