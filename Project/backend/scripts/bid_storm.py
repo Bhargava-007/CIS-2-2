@@ -8,14 +8,15 @@ Usage:
 from __future__ import annotations
 
 import argparse
-from collections import Counter
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import UTC, datetime, timedelta
+import contextlib
 import itertools
 import random
 import sys
 import time
 import uuid
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import UTC, datetime, timedelta
 
 import httpx
 
@@ -36,7 +37,10 @@ def _register_user(client: httpx.Client, email: str, name: str) -> None:
 def _percentile(sorted_values: list[float], pct: float) -> float:
     if not sorted_values:
         return 0.0
-    idx = min(len(sorted_values) - 1, max(0, int(round((pct / 100.0) * (len(sorted_values) - 1)))))
+    idx = min(
+        len(sorted_values) - 1,
+        max(0, round((pct / 100.0) * (len(sorted_values) - 1))),
+    )
     return sorted_values[idx]
 
 
@@ -93,17 +97,17 @@ def run_bid_storm(
             return (201, int(data["bid_count"]), int(data["amount"]), None, elapsed_ms)
         if r.status_code in (409, 422):
             code = "REJECTED"
-            try:
+            with contextlib.suppress(Exception):
                 code = str(r.json()["error"]["code"])
-            except Exception:
-                pass
             return (r.status_code, None, None, code, elapsed_ms)
         return (r.status_code, None, None, r.text, elapsed_ms)
 
     if mode == "sequential":
         bids_per_worker = max(1, num_bids // num_bidders)
 
-        def worker_seq(worker_idx: int) -> list[tuple[int, int | None, int | None, str | None, float]]:
+        def worker_seq(
+            worker_idx: int,
+        ) -> list[tuple[int, int | None, int | None, str | None, float]]:
             c = bidder_clients[worker_idx]
             results: list[tuple[int, int | None, int | None, str | None, float]] = []
             for _ in range(bids_per_worker):
