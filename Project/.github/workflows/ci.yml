@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: gavel
+          POSTGRES_PASSWORD: gavel_dev_password
+          POSTGRES_DB: gavel
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U gavel -d gavel"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://gavel:gavel_dev_password@localhost:5432/gavel
+      JWT_SECRET_KEY: ci-test-secret-key-not-for-production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: uv sync --directory backend --frozen
+      - name: Lint and format check
+        run: |
+          uv run --directory backend ruff check .
+          uv run --directory backend ruff format --check .
+      - name: Typecheck
+        run: uv run --directory backend mypy app
+      - name: Run migrations
+        run: uv run --directory backend alembic upgrade head
+      - name: Run tests
+        run: uv run --directory backend pytest
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "12.16.1"
+      - name: Install frontend dependencies
+        run: pnpm --dir frontend install --frozen-lockfile
+      - name: Lint
+        run: pnpm --dir frontend lint
+      - name: Typecheck
+        run: pnpm --dir frontend typecheck
+      - name: Unit tests
+        run: pnpm --dir frontend test
+      - name: Build
+        run: pnpm --dir frontend build
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build backend image
+        run: docker build -t gavel-backend:ci ./backend
+      - name: Build frontend image
+        run: docker build -t gavel-frontend:ci ./frontend
