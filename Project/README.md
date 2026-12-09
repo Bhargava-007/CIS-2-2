@@ -62,7 +62,7 @@ docker compose --profile seed up --abort-on-container-exit seed
 ```
 
 Open `http://localhost` in your browser (API docs at `http://localhost:8000/docs`).
-Demo accounts use password `gavel-demo-password-123` (e.g., `aarav@gavel.local`).
+Demo accounts use password `gavel-demo-password-123` (e.g., `aarav@example.com`).
 
 ### Option B: Local Development
 

@@ -62,7 +62,7 @@ export function AppShell() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search watches, cameras, furniture..."
+              placeholder="Search lots..."
               className="h-9"
             />
             <Button type="submit" variant="secondary" size="sm">

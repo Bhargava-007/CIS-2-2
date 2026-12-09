@@ -26,7 +26,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      APP_ENV: ${APP_ENV:-production}
+      APP_ENV: ${APP_ENV:-development}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-gavel}:${POSTGRES_PASSWORD:-gavel_dev_password}@db:5432/${POSTGRES_DB:-gavel}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost,http://localhost:5173}

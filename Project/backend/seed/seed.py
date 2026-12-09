@@ -51,14 +51,14 @@ class SeedAuctionSpec(TypedDict):
 
 
 SEED_USERS: list[tuple[str, str]] = [
-    ("aarav@gavel.local", "Aarav Kulkarni"),
-    ("meera@gavel.local", "Meera Nair"),
-    ("rohan@gavel.local", "Rohan Deshmukh"),
-    ("ananya@gavel.local", "Ananya Iyer"),
-    ("vikram@gavel.local", "Vikramaditya Rao"),
-    ("kavya@gavel.local", "Kavya Menon"),
-    ("siddharth@gavel.local", "Siddharth Joshi"),
-    ("priya@gavel.local", "Priya Chatterjee"),
+    ("aarav@example.com", "Aarav Kulkarni"),
+    ("meera@example.com", "Meera Nair"),
+    ("rohan@example.com", "Rohan Deshmukh"),
+    ("ananya@example.com", "Ananya Iyer"),
+    ("vikram@example.com", "Vikramaditya Rao"),
+    ("kavya@example.com", "Kavya Menon"),
+    ("siddharth@example.com", "Siddharth Joshi"),
+    ("priya@example.com", "Priya Chatterjee"),
 ]
 
 SEED_AUCTIONS: list[SeedAuctionSpec] = [

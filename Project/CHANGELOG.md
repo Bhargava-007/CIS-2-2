@@ -2,6 +2,16 @@
 
 All notable changes to Gavel are documented in this file.
 
+## [1.0.0] - 2026-12-09
+### Added
+- Production safety validation refusing startup in `production`/`staging` with default/short `JWT_SECRET_KEY` or `COOKIE_SECURE=false`.
+- Independent Playwright e2e tests for register, login, image upload listing, live 2s polling outbid flow, and ended-auction views.
+- Sequential bidding mode and p50/p95 latency + rejection-reason reporting in `backend/scripts/bid_storm.py`.
+
+### Fixed
+- Seed user emails updated to `@example.com` for `EmailStr` validation compatibility.
+- Search placeholder and tab focus padding refined for 390px mobile viewports.
+
 ## [0.9.0] - 2026-12-09
 ### Added
 - Multi-stage non-root Dockerfiles for backend (`uvicorn`) and frontend (`nginx` with `/api` proxy).
