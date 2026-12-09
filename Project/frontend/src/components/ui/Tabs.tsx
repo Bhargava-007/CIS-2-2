@@ -21,7 +21,7 @@ export function Tabs({ value, onValueChange, items }: TabsProps) {
           <TabsPrimitive.Trigger
             key={item.value}
             value={item.value}
-            className="border-b-2 border-transparent pb-3 text-sm font-medium text-fg-secondary transition-colors duration-150 ease-out hover:text-fg data-[state=active]:border-accent data-[state=active]:text-fg cursor-pointer"
+            className="rounded-t-[6px] border-b-2 border-transparent px-1 pb-3 text-sm font-medium text-fg-secondary transition-colors duration-150 ease-out hover:text-fg data-[state=active]:border-accent data-[state=active]:text-fg cursor-pointer"
           >
             {item.label}
           </TabsPrimitive.Trigger>

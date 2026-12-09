@@ -1,11 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-// Minimal valid 1x1 PNG bytes for upload testing
-const TINY_PNG = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
-  "base64",
-);
-
 test("register a new account and sign out", async ({ page }) => {
   const email = `e2e-reg-${Date.now()}@example.com`;
   await page.goto("/register");
@@ -20,7 +14,7 @@ test("register a new account and sign out", async ({ page }) => {
 
 test("login with seeded account", async ({ page }) => {
   await page.goto("/login");
-  await page.getByLabel("Email").fill("aarav@gavel.local");
+  await page.getByLabel("Email").fill("aarav@example.com");
   await page.getByLabel("Password").fill("gavel-demo-password-123");
   await page.getByRole("main").getByRole("button", { name: "Sign in" }).click();
 
@@ -33,7 +27,7 @@ test("create listing with uploaded image", async ({ page }) => {
   const title = `E2E Uploaded Camera ${unique}`;
 
   await page.goto("/login");
-  await page.getByLabel("Email").fill("meera@gavel.local");
+  await page.getByLabel("Email").fill("meera@example.com");
   await page.getByLabel("Password").fill("gavel-demo-password-123");
   await page.getByRole("main").getByRole("button", { name: "Sign in" }).click();
   await expect(page).toHaveURL("/");
@@ -42,11 +36,7 @@ test("create listing with uploaded image", async ({ page }) => {
   await expect(page).toHaveURL("/sell");
 
   const fileInput = page.locator('input[type="file"]');
-  await fileInput.setInputFiles({
-    name: "camera.png",
-    mimeType: "image/png",
-    buffer: TINY_PNG,
-  });
+  await fileInput.setInputFiles("e2e/fixture.png");
   await expect(page.getByAltText("Listing preview")).toBeVisible();
 
   await page.getByLabel("Title").fill(title);
