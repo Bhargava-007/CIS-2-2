@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: gavel-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-gavel}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gavel_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-gavel}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - gavel_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gavel} -d ${POSTGRES_DB:-gavel}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  gavel_pgdata:
